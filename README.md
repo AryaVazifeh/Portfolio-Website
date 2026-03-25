@@ -8,7 +8,7 @@ Built from scratch with vanilla HTML, CSS, and JavaScript. No frameworks, no bui
 
 ## Live Site
 
-[arya-v.com](#)
+[arya-v.com](https://arya-v.com)
 
 ---
 
