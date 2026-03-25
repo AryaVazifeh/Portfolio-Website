@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arya Vazifeh Hessari — CS / Security / AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f5f0e8;
+      --bg2:      #ede7d9;
+      --ink:      #1a1410;
+      --ink2:     #3d3530;
+      --muted:    #8a7f74;
+      --accent:   #c84b2f;
+      --accent2:  #2a6049;
+      --accent3:  #1d3557;
+      --border:   #d4ccbf;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono:  'DM Mono', monospace;
+      --font-sans:  'Cabinet Grotesk', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    #cursor {
+      position: fixed; width: 10px; height: 10px;
+      background: var(--accent); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%); mix-blend-mode: multiply;
+    }
+    #cursor-ring {
+      position: fixed; width: 36px; height: 36px;
+      border: 1.5px solid var(--accent); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%); opacity: 0.5;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 3.5rem;
+    }
+    .nav-logo { font-family: var(--font-serif); font-size: 1.1rem; color: var(--ink); font-style: italic; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted);
+      text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: end; border-bottom: 1px solid var(--border); overflow: hidden;
+    }
+    .hero-left { padding: 10rem 3.5rem 5rem; border-right: 1px solid var(--border); }
+    .hero-tag {
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent2);
+      letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 2rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .hero-tag span { display: inline-block; width: 24px; height: 1px; background: var(--accent2); }
+    .hero-name { font-family: var(--font-serif); font-size: clamp(3.2rem, 5.5vw, 5.5rem); line-height: 1.05; margin-bottom: 0.3rem; }
+    .hero-name em { font-style: italic; color: var(--accent); }
+    .hero-sub-title {
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 2.5rem; margin-top: 1rem;
+    }
+    .hero-desc { font-size: 1.05rem; color: var(--ink2); max-width: 400px; line-height: 1.85; margin-bottom: 3rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em;
+      padding: 0.85rem 1.8rem; text-decoration: none; transition: all 0.2s;
+      cursor: none; border: none; display: inline-block;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #a83520; transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+    .hero-right { padding: 10rem 3.5rem 5rem; background: var(--bg2); }
+    .hero-stat {
+      display: flex; justify-content: flex-start; gap: 1.5rem; align-items: baseline;
+      padding: 1.5rem 0; border-bottom: 1px solid var(--border);
+    }
+    .hero-stat:first-child { border-top: 1px solid var(--border); }
+    .stat-num { font-family: var(--font-serif); font-size: 3rem; font-style: italic; color: var(--ink); line-height: 1; }
+    .stat-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; text-align: right ; max-width: 260px; line-height: 1.5; }
+    .hero-marquee { overflow: hidden; white-space: nowrap; padding: 1.2rem 0 0; border-top: 1px solid var(--border); margin-top: 1.5rem; }
+    .marquee-inner {
+      display: inline-block; animation: marquee 24s linear infinite;
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted);
+      letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* SHARED */
+    .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 4rem; }
+    .section-num { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; }
+    .section-title { font-family: var(--font-serif); font-size: clamp(2.2rem, 4vw, 3.2rem); font-style: italic; color: var(--ink); line-height: 1; }
+    .section-title em { color: var(--accent); font-style: normal; }
+
+    /* ABOUT */
+    #about {
+      padding: 8rem 3.5rem; display: grid;
+      grid-template-columns: 1.1fr 0.9fr; gap: 6rem; border-bottom: 1px solid var(--border);
+    }
+    .about-body p { font-size: 1.05rem; color: var(--ink2); line-height: 1.9; margin-bottom: 1.4rem; }
+    .about-body p strong { color: var(--ink); font-weight: 700; }
+    .about-body p em { font-style: italic; color: var(--accent2); }
+    .sidebar-block { padding: 1.8rem 0; border-bottom: 1px solid var(--border); }
+    .sidebar-block:first-child { border-top: 1px solid var(--border); }
+    .sidebar-label { font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.9rem; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.3rem 0.75rem; border: 1px solid var(--border); color: var(--ink2); transition: all 0.18s; cursor: default; }
+    .pill:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .pill.red:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .pill.green:hover { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+    .pill.blue:hover { background: var(--accent3); border-color: var(--accent3); color: #fff; }
+
+    /* EXPERIENCE */
+    #experience { padding: 8rem 3.5rem; background: var(--bg2); border-bottom: 1px solid var(--border); }
+    .exp-item { display: grid; grid-template-columns: 220px 1fr auto; gap: 2rem; padding: 2.8rem 0; border-bottom: 1px solid var(--border); align-items: start; }
+    .exp-item:first-of-type { border-top: 1px solid var(--border); }
+    .exp-date { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.05em; padding-top: 0.35rem; line-height: 1.7; }
+    .exp-role { font-family: var(--font-serif); font-size: 1.4rem; font-style: italic; color: var(--ink); margin-bottom: 0.2rem; }
+    .exp-company { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.8rem; text-transform: uppercase; }
+    .exp-desc { font-size: 0.9rem; color: var(--ink2); line-height: 1.8; }
+    .exp-desc li { margin-bottom: 0.4rem; margin-left: 1.1rem; }
+    .exp-type { font-family: var(--font-mono); font-size: 0.62rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border); color: var(--muted); letter-spacing: 0.08em; white-space: nowrap; height: fit-content; }
+    .exp-type.upcoming { border-color: var(--accent2); color: var(--accent2); }
+
+    /* PROJECTS */
+    #projects { padding: 8rem 3.5rem; border-bottom: 1px solid var(--border); }
+    .project-item {
+      display: grid; grid-template-columns: 60px 1fr auto;
+      gap: 2.5rem; padding: 3rem 0; border-bottom: 1px solid var(--border);
+      align-items: start; position: relative;
+    }
+    .project-item:first-child { border-top: 1px solid var(--border); }
+    .project-item::before {
+      content: ''; position: absolute;
+      left: -3.5rem; right: -3.5rem; top: 0; bottom: 0;
+      background: var(--bg2); opacity: 0; transition: opacity 0.2s;
+    }
+    .project-item:hover::before { opacity: 1; }
+    .project-item > * { position: relative; z-index: 1; }
+    .project-idx { font-family: var(--font-serif); font-size: 1.8rem; font-style: italic; color: var(--border); line-height: 1; padding-top: 0.3rem; transition: color 0.2s; }
+    .project-item:hover .project-idx { color: var(--accent); }
+    .project-name { font-family: var(--font-serif); font-size: 1.6rem; font-style: italic; color: var(--ink); margin-bottom: 0.3rem; }
+    .project-tagline { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .project-desc { font-size: 0.9rem; color: var(--ink2); line-height: 1.8; max-width: 600px; }
+    .project-desc li { margin-bottom: 0.35rem; margin-left: 1.1rem; }
+    .proj-link { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; display: block; text-align: right; margin-bottom: 0.3rem; }
+    .proj-link:hover { color: var(--accent); }
+
+    /* EDUCATION */
+    #education {
+      padding: 4rem 3.5rem; background: var(--ink);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 2rem; border-bottom: 1px solid #2e2824; flex-wrap: wrap;
+    }
+    .edu-degree { font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; color: var(--bg); margin-bottom: 0.3rem; }
+    .edu-school { font-family: var(--font-mono); font-size: 0.72rem; color: #a09890; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .edu-detail { font-family: var(--font-mono); font-size: 0.68rem; color: #6b6060; }
+    .edu-courses { font-family: var(--font-mono); font-size: 0.68rem; color: #6b6060; margin-top: 1rem; line-height: 1.7; }
+    .edu-courses strong { color: #a09890; }
+    .edu-right { text-align: right; }
+    .edu-gpa { font-family: var(--font-serif); font-size: 3.5rem; font-style: italic; color: var(--accent); line-height: 1; }
+    .edu-gpa-label { font-family: var(--font-mono); font-size: 0.62rem; color: #6b6060; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.25rem; }
+
+    /* CONTACT */
+    #contact { padding: 8rem 3.5rem; background: var(--ink); color: var(--bg); }
+    #contact .section-title { color: var(--bg); }
+    #contact .section-num { color: #4a3f38; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+    .contact-intro p { font-size: 1.05rem; color: #a09890; line-height: 1.85; margin-bottom: 1.2rem; }
+    .contact-intro p strong { color: var(--bg); }
+    .contact-links { margin-top: 2.5rem; }
+    .contact-link-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 0; border-bottom: 1px solid #2e2824;
+      text-decoration: none; transition: padding-left 0.2s;
+    }
+    .contact-link-item:first-child { border-top: 1px solid #2e2824; }
+    .contact-link-item:hover { padding-left: 0.5rem; }
+    .link-label { font-family: var(--font-mono); font-size: 0.68rem; color: #a09890; letter-spacing: 0.1em; text-transform: uppercase; }
+    .link-arrow { color: var(--accent); font-size: 1.1rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    label { font-family: var(--font-mono); font-size: 0.62rem; color: #6b6060; letter-spacing: 0.12em; text-transform: uppercase; }
+    input, textarea {
+      background: #1a1410; border: 1px solid #2e2824; padding: 0.85rem 1rem;
+      color: var(--bg); font-family: var(--font-sans); font-size: 0.92rem;
+      outline: none; transition: border-color 0.2s; width: 100%; resize: vertical; border-radius: 0;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 130px; }
+    input::placeholder, textarea::placeholder { color: #4a3f38; }
+    .btn-submit {
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em;
+      padding: 0.95rem 2rem; background: var(--accent); color: #fff; border: none;
+      cursor: none; transition: all 0.2s; margin-top: 0.5rem; align-self: flex-start;
+    }
+    .btn-submit:hover { background: #a83520; }
+
+    footer { padding: 1.8rem 3.5rem; border-top: 1px solid #2e2824; background: var(--ink); display: flex; justify-content: space-between; }
+    footer p { font-family: var(--font-mono); font-size: 0.65rem; color: #4a3f38; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 7rem 1.5rem 3rem; border-right: none; border-bottom: 1px solid var(--border); }
+      .hero-right { padding: 3rem 1.5rem; }
+      #about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+      #experience, #projects { padding: 5rem 1.5rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.4rem; }
+      .exp-type { display: none; }
+      .project-item { grid-template-columns: 40px 1fr; }
+      .project-item > div:last-child { display: none; }
+      #education { padding: 3rem 1.5rem; flex-direction: column; }
+      .edu-right { text-align: left; }
+      #contact { padding: 5rem 1.5rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <nav>
+    <span class="nav-logo">Arya V.H.</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-tag"><span></span>Starting SOTI · May 2026</div>
+      <h1 class="hero-name">
+        Arya<br />
+        <em>Vazifeh</em><br />
+        Hessari.
+      </h1>
+      <div class="hero-sub-title">CS @ TMU · QA · Cloud · AI · Finance</div>
+      <p class="hero-desc">
+        I build at the intersection of quality engineering, cloud infrastructure,
+        and intelligent systems. Currently studying Computer Science at Toronto Metropolitan
+        University — with real production QA experience at enterprise scale.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">See my work →</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat">
+        <div class="stat-num">3.74</div>
+        <div class="stat-label">CGPA at TMU</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Month co-op at SOTI · May 2026</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Cloud platforms: AWS, Azure, GCP</div>
+      </div>
+      <div class="hero-marquee">
+        <div class="marquee-inner">Python · React · Flask · AWS · Azure · GCP · CI/CD · REST APIs · Android QA · SQL · .NET · JavaScript · GitHub Actions · Jenkins · Python · React · Flask · AWS · Azure · GCP · CI/CD · REST APIs · Android QA · SQL · .NET · JavaScript · GitHub Actions · Jenkins ·</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-body reveal">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2 class="section-title">About <em>me</em></h2>
+      </div>
+      <p>
+        I'm a <strong>Computer Science student at Toronto Metropolitan University</strong>
+        (Honours BSc, expected 2027) with a Finance minor. I'm drawn to the full stack —
+        from how enterprise applications are tested and broken, to how cloud infrastructure
+        is designed and deployed.
+      </p>
+      <p>
+        My time as a <strong>QA Analyst at Unity Health Toronto</strong> and Operations Lead
+        at the Good Food Centre gave me real production experience early. I've designed automated
+        test suites, documented vulnerabilities, built Python automation tools,
+        and shipped data systems that real teams depend on.
+      </p>
+      <p>
+        This May I'm joining <strong>SOTI Inc.</strong> as a QA Specialist Intern for a
+        12-month co-op — working on <em>Android testing and AI-adjacent projects</em>
+        at a global MDM platform in Mississauga.
+      </p>
+      <p>
+        The Finance minor is intentional — I care about <strong>sustainable technology
+        and enterprise-scale systems</strong>, and understanding how capital flows shapes
+        how I think about risk, architecture, and impact.
+      </p>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <div class="sidebar-block">
+        <div class="sidebar-label">Languages & Frameworks</div>
+        <div class="skill-pills">
+          <span class="pill green">Python</span>
+          <span class="pill green">Java</span>
+          <span class="pill green">JavaScript</span>
+          <span class="pill green">SQL</span>
+          <span class="pill green">HTML5 / CSS3</span>
+          <span class="pill green">React</span>
+          <span class="pill green">Flask</span>
+          <span class="pill green">Angular</span>
+          <span class="pill green">.NET (C#)</span>
+        </div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Cloud & Infrastructure</div>
+        <div class="skill-pills">
+          <span class="pill blue">AWS</span>
+          <span class="pill blue">Azure</span>
+          <span class="pill blue">Google Cloud</span>
+          <span class="pill blue">GitHub Actions</span>
+          <span class="pill blue">Jenkins</span>
+          <span class="pill blue">CI/CD</span>
+          <span class="pill blue">REST APIs</span>
+        </div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">QA & Systems</div>
+        <div class="skill-pills">
+          <span class="pill red">Web/mobile testing</span>
+          <span class="pill red">Test case design</span>
+          <span class="pill red">SDLC</span>
+          <span class="pill red">Troubleshooting</span>
+          <span class="pill red">Documentation</span>
+          <span class="pill red">Agile</span>
+        </div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Finance minor</div>
+        <div class="skill-pills">
+          <span class="pill">Financial modelling</span>
+          <span class="pill">Risk analysis</span>
+          <span class="pill">Quantitative methods</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Work <em>experience</em></h2>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">May 2026 —<br/>April 2027</div>
+      <div>
+        <div class="exp-role">QA Specialist Intern — Android</div>
+        <div class="exp-company">SOTI Inc. · Mississauga, ON (Hybrid)</div>
+        <ul class="exp-desc">
+          <li>Design and develop test plans and test cases for SOTI's web and mobile product suite</li>
+          <li>Implement and maintain test coverage across Android and enterprise applications</li>
+          <li>Work in agile teams on complex, AI-adjacent projects alongside leading tech partners</li>
+          <li>Prioritize testing tasks, track activities, and drive QA process improvements</li>
+        </ul>
+      </div>
+      <div class="exp-type upcoming">Upcoming · 12 mo.</div>
+    </div>
+
+    <div class="exp-item reveal" style="transition-delay:0.1s">
+      <div class="exp-date">Sep 2024 —<br/>Jan 2025</div>
+      <div>
+        <div class="exp-role">Quality Assurance Analyst Co-op</div>
+        <div class="exp-company">Unity Health Toronto</div>
+        <ul class="exp-desc">
+          <li>Designed and executed automated test scripts to validate enterprise healthcare applications</li>
+          <li>Collaborated with cross-functional teams to resolve performance bottlenecks and compliance issues</li>
+          <li>Documented vulnerabilities and drove QA process improvements across product lines</li>
+        </ul>
+      </div>
+      <div class="exp-type">Co-op</div>
+    </div>
+
+    <div class="exp-item reveal" style="transition-delay:0.2s">
+      <div class="exp-date">Jun 2024 —<br/>Sep 2024</div>
+      <div>
+        <div class="exp-role">GFC Operations Lead</div>
+        <div class="exp-company">Good Food Centre · Toronto Metropolitan Students' Union</div>
+        <ul class="exp-desc">
+          <li>Built Python-based automation tools to streamline operational workflows</li>
+          <li>Designed SQL-driven data tracking systems for inventory and reporting</li>
+          <li>Led stakeholder engagement and coordinated cross-functional technology upgrades</li>
+        </ul>
+      </div>
+      <div class="exp-type">Part-time</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Selected <em>projects</em></h2>
+    </div>
+
+    <div class="project-item reveal">
+      <div class="project-idx">01</div>
+      <div>
+        <div class="project-name">Face Recognition Model Study</div>
+        <div class="project-tagline">Python · MATLAB · Deep Learning · December 2025</div>
+        <ul class="project-desc">
+          <li>Implemented and evaluated state-of-the-art CNNs — VGG-Face, ResNet, and EfficientNet — for face recognition</li>
+          <li>Designed a rigorous evaluation framework measuring accuracy, precision, recall, F1, FAR and FRR</li>
+          <li>Conducted ablation studies to systematically analyze architectural trade-offs across models</li>
+        </ul>
+      </div>
+      <div>
+        <a href="https://github.com/AryaVazifeh" target="_blank" class="proj-link">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-item reveal" style="transition-delay:0.08s">
+      <div class="project-idx">02</div>
+      <div>
+        <div class="project-name">Cloud-Based Analytics Dashboard</div>
+        <div class="project-tagline">React · Flask · AWS · MongoDB</div>
+        <ul class="project-desc">
+          <li>Built a full-stack dashboard for real-time operational metrics with live data feeds</li>
+          <li>Deployed backend services to AWS and integrated CI/CD pipelines via GitHub Actions</li>
+        </ul>
+      </div>
+      <div>
+        <a href="https://github.com/AryaVazifeh" target="_blank" class="proj-link">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-item reveal" style="transition-delay:0.16s">
+      <div class="project-idx">03</div>
+      <div>
+        <div class="project-name">Bug Database</div>
+        <div class="project-tagline">Python · HTML/CSS · JavaScript · April 2024</div>
+        <ul class="project-desc">
+          <li>Built a secure issue tracking system with dynamic forms and user authentication</li>
+          <li>Designed responsive UI and integrated backend logic for seamless bug reporting and triage</li>
+        </ul>
+      </div>
+      <div>
+        <a href="https://github.com/AryaVazifeh" target="_blank" class="proj-link">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-item reveal" style="transition-delay:0.24s">
+      <div class="project-idx">04</div>
+      <div>
+        <div class="project-name">This Website</div>
+        <div class="project-tagline">HTML · CSS · JavaScript · AWS S3 + CloudFront · 2026</div>
+        <ul class="project-desc">
+          <li>Designed and hand-coded from scratch — no frameworks, no templates</li>
+          <li>Deployed on AWS S3 + CloudFront with Cloudflare DNS and automatic HTTPS</li>
+        </ul>
+      </div>
+      <div>
+        <a href="https://github.com/AryaVazifeh" target="_blank" class="proj-link">↗ GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="reveal">
+      <div class="edu-school">Toronto Metropolitan University</div>
+      <div class="edu-degree">Honours BSc — Computer Science</div>
+      <div class="edu-detail">January 2023 – Expected 2027 &nbsp;·&nbsp; Finance Minor</div>
+      <div class="edu-courses">
+        <strong>Relevant coursework:</strong><br/>
+        Computer Architecture · Operating Systems · Computer Security · Software Development
+      </div>
+    </div>
+    <div class="edu-right reveal" style="transition-delay:0.15s">
+      <div class="edu-gpa">3.74</div>
+      <div class="edu-gpa-label">Cumulative GPA</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Get in <em>touch</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-intro reveal">
+        <p>I'm starting a <strong>12-month co-op at SOTI in May 2026</strong>, and always open to conversations about cloud infrastructure, AI research, security engineering, FinTech, and what comes next.</p>
+        <p>If you're working on something interesting or just want to connect — reach out.</p>
+        <div class="contact-links">
+          <a href="https://github.com/AryaVazifeh" target="_blank" class="contact-link-item">
+            <span class="link-label">GitHub</span><span class="link-arrow">→</span>
+          </a>
+          <a href="https://www.linkedin.com/in/arya-vazifeh-hessari/" target="_blank" class="contact-link-item">
+            <span class="link-label">LinkedIn</span><span class="link-arrow">→</span>
+          </a>
+          <a href="mailto:aryavazifehhessari@gmail.com" class="contact-link-item">
+            <span class="link-label">aryavazifehhessari@gmail.com</span><span class="link-arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <form class="contact-form" action="https://formspree.io/f/mkopwzqp" method="POST">
+          <div class="form-group">
+            <label for="cname">Name</label>
+            <input type="text" id="cname" name="name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="cemail">Email</label>
+            <input type="email" id="cemail" name="email" placeholder="jane@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="cmessage">Message</label>
+            <textarea id="cmessage" name="message" placeholder="What's on your mind?" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submit-btn">Send message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Arya Vazifeh Hessari · Toronto, ON</p>
+    <p>Built from scratch · AWS + Cloudflare</p>
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function animateCursor() {
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+
+    const obs = new IntersectionObserver(
+      es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        nav.style.background = 'rgba(245,240,232,0.95)';
+        nav.style.backdropFilter = 'blur(12px)';
+        nav.style.borderBottom = '1px solid var(--border)';
+      } else {
+        nav.style.background = 'transparent';
+        nav.style.backdropFilter = 'none';
+        nav.style.borderBottom = 'none';
+      }
+    });
+
+  </script>
+</body>
+</html>
