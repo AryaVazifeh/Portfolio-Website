@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arya Vazifeh Hessari — CS / Security / AI</title>
+  <title>Your Name — CS / QA / Cloud</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -47,7 +47,6 @@
       transform: translate(-50%, -50%); opacity: 0.5;
     }
 
-    /* NAV */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 200;
       display: flex; justify-content: space-between; align-items: center;
@@ -61,7 +60,6 @@
     }
     .nav-links a:hover { color: var(--accent); }
 
-    /* HERO */
     #hero {
       min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
       align-items: end; border-bottom: 1px solid var(--border); overflow: hidden;
@@ -98,7 +96,7 @@
     }
     .hero-stat:first-child { border-top: 1px solid var(--border); }
     .stat-num { font-family: var(--font-serif); font-size: 3rem; font-style: italic; color: var(--ink); line-height: 1; }
-    .stat-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; text-align: right ; max-width: 260px; line-height: 1.5; }
+    .stat-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; max-width: 260px; line-height: 1.5; }
     .hero-marquee { overflow: hidden; white-space: nowrap; padding: 1.2rem 0 0; border-top: 1px solid var(--border); margin-top: 1.5rem; }
     .marquee-inner {
       display: inline-block; animation: marquee 24s linear infinite;
@@ -107,13 +105,11 @@
     }
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    /* SHARED */
     .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 4rem; }
     .section-num { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; }
     .section-title { font-family: var(--font-serif); font-size: clamp(2.2rem, 4vw, 3.2rem); font-style: italic; color: var(--ink); line-height: 1; }
     .section-title em { color: var(--accent); font-style: normal; }
 
-    /* ABOUT */
     #about {
       padding: 8rem 3.5rem; display: grid;
       grid-template-columns: 1.1fr 0.9fr; gap: 6rem; border-bottom: 1px solid var(--border);
@@ -131,7 +127,6 @@
     .pill.green:hover { background: var(--accent2); border-color: var(--accent2); color: #fff; }
     .pill.blue:hover { background: var(--accent3); border-color: var(--accent3); color: #fff; }
 
-    /* EXPERIENCE */
     #experience { padding: 8rem 3.5rem; background: var(--bg2); border-bottom: 1px solid var(--border); }
     .exp-item { display: grid; grid-template-columns: 220px 1fr auto; gap: 2rem; padding: 2.8rem 0; border-bottom: 1px solid var(--border); align-items: start; }
     .exp-item:first-of-type { border-top: 1px solid var(--border); }
@@ -143,7 +138,6 @@
     .exp-type { font-family: var(--font-mono); font-size: 0.62rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border); color: var(--muted); letter-spacing: 0.08em; white-space: nowrap; height: fit-content; }
     .exp-type.upcoming { border-color: var(--accent2); color: var(--accent2); }
 
-    /* PROJECTS */
     #projects { padding: 8rem 3.5rem; border-bottom: 1px solid var(--border); }
     .project-item {
       display: grid; grid-template-columns: 60px 1fr auto;
@@ -167,7 +161,6 @@
     .proj-link { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; display: block; text-align: right; margin-bottom: 0.3rem; }
     .proj-link:hover { color: var(--accent); }
 
-    /* EDUCATION */
     #education {
       padding: 4rem 3.5rem; background: var(--ink);
       display: flex; justify-content: space-between; align-items: center;
@@ -182,7 +175,6 @@
     .edu-gpa { font-family: var(--font-serif); font-size: 3.5rem; font-style: italic; color: var(--accent); line-height: 1; }
     .edu-gpa-label { font-family: var(--font-mono); font-size: 0.62rem; color: #6b6060; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.25rem; }
 
-    /* CONTACT */
     #contact { padding: 8rem 3.5rem; background: var(--ink); color: var(--bg); }
     #contact .section-title { color: var(--bg); }
     #contact .section-num { color: #4a3f38; }
@@ -249,7 +241,7 @@
   <div id="cursor-ring"></div>
 
   <nav>
-    <span class="nav-logo">Arya V.H.</span>
+    <span class="nav-logo">Your Initials</span>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -258,20 +250,18 @@
     </ul>
   </nav>
 
-  <!-- HERO -->
   <section id="hero">
     <div class="hero-left">
-      <div class="hero-tag"><span></span>Starting SOTI · May 2026</div>
+      <div class="hero-tag"><span></span>Your status tagline here</div>
       <h1 class="hero-name">
-        Arya<br />
-        <em>Vazifeh</em><br />
-        Hessari.
+        First<br />
+        <em>Middle</em><br />
+        Last.
       </h1>
-      <div class="hero-sub-title">CS @ TMU · QA · Cloud · AI · Finance</div>
+      <div class="hero-sub-title">Degree · Focus · Focus · Focus</div>
       <p class="hero-desc">
-        I build at the intersection of quality engineering, cloud infrastructure,
-        and intelligent systems. Currently studying Computer Science at Toronto Metropolitan
-        University — with real production QA experience at enterprise scale.
+        Your two-sentence pitch. What you do, where you study,
+        and what makes your background interesting.
       </p>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary">See my work →</a>
@@ -280,103 +270,62 @@
     </div>
     <div class="hero-right">
       <div class="hero-stat">
-        <div class="stat-num">3.74</div>
-        <div class="stat-label">CGPA at TMU</div>
+        <div class="stat-num">0.00</div>
+        <div class="stat-label">Your GPA or key stat</div>
       </div>
       <div class="hero-stat">
-        <div class="stat-num">12</div>
-        <div class="stat-label">Month co-op at SOTI · May 2026</div>
+        <div class="stat-num">00</div>
+        <div class="stat-label">Another key stat</div>
       </div>
       <div class="hero-stat">
-        <div class="stat-num">3</div>
-        <div class="stat-label">Cloud platforms: AWS, Azure, GCP</div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Another key stat</div>
       </div>
       <div class="hero-marquee">
-        <div class="marquee-inner">Python · React · Flask · AWS · Azure · GCP · CI/CD · REST APIs · Android QA · SQL · .NET · JavaScript · GitHub Actions · Jenkins · Python · React · Flask · AWS · Azure · GCP · CI/CD · REST APIs · Android QA · SQL · .NET · JavaScript · GitHub Actions · Jenkins ·</div>
+        <div class="marquee-inner">Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill · Skill ·</div>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
   <section id="about">
     <div class="about-body reveal">
       <div class="section-header">
         <span class="section-num">01</span>
         <h2 class="section-title">About <em>me</em></h2>
       </div>
-      <p>
-        I'm a <strong>Computer Science student at Toronto Metropolitan University</strong>
-        (Honours BSc, expected 2027) with a Finance minor. I'm drawn to the full stack —
-        from how enterprise applications are tested and broken, to how cloud infrastructure
-        is designed and deployed.
-      </p>
-      <p>
-        My time as a <strong>QA Analyst at Unity Health Toronto</strong> and Operations Lead
-        at the Good Food Centre gave me real production experience early. I've designed automated
-        test suites, documented vulnerabilities, built Python automation tools,
-        and shipped data systems that real teams depend on.
-      </p>
-      <p>
-        This May I'm joining <strong>SOTI Inc.</strong> as a QA Specialist Intern for a
-        12-month co-op — working on <em>Android testing and AI-adjacent projects</em>
-        at a global MDM platform in Mississauga.
-      </p>
-      <p>
-        The Finance minor is intentional — I care about <strong>sustainable technology
-        and enterprise-scale systems</strong>, and understanding how capital flows shapes
-        how I think about risk, architecture, and impact.
-      </p>
+      <p>Paragraph one about yourself.</p>
+      <p>Paragraph two about your experience.</p>
+      <p>Paragraph three about what's coming next.</p>
+      <p>Paragraph four about your broader interests.</p>
     </div>
     <div class="reveal" style="transition-delay:0.15s">
       <div class="sidebar-block">
-        <div class="sidebar-label">Languages & Frameworks</div>
+        <div class="sidebar-label">Category One</div>
         <div class="skill-pills">
-          <span class="pill green">Python</span>
-          <span class="pill green">Java</span>
-          <span class="pill green">JavaScript</span>
-          <span class="pill green">SQL</span>
-          <span class="pill green">HTML5 / CSS3</span>
-          <span class="pill green">React</span>
-          <span class="pill green">Flask</span>
-          <span class="pill green">Angular</span>
-          <span class="pill green">.NET (C#)</span>
+          <span class="pill green">Skill</span>
+          <span class="pill green">Skill</span>
+          <span class="pill green">Skill</span>
         </div>
       </div>
       <div class="sidebar-block">
-        <div class="sidebar-label">Cloud & Infrastructure</div>
+        <div class="sidebar-label">Category Two</div>
         <div class="skill-pills">
-          <span class="pill blue">AWS</span>
-          <span class="pill blue">Azure</span>
-          <span class="pill blue">Google Cloud</span>
-          <span class="pill blue">GitHub Actions</span>
-          <span class="pill blue">Jenkins</span>
-          <span class="pill blue">CI/CD</span>
-          <span class="pill blue">REST APIs</span>
+          <span class="pill blue">Skill</span>
+          <span class="pill blue">Skill</span>
+          <span class="pill blue">Skill</span>
         </div>
       </div>
       <div class="sidebar-block">
-        <div class="sidebar-label">QA & Systems</div>
+        <div class="sidebar-label">Category Three</div>
         <div class="skill-pills">
-          <span class="pill red">Web/mobile testing</span>
-          <span class="pill red">Test case design</span>
-          <span class="pill red">SDLC</span>
-          <span class="pill red">Troubleshooting</span>
-          <span class="pill red">Documentation</span>
-          <span class="pill red">Agile</span>
-        </div>
-      </div>
-      <div class="sidebar-block">
-        <div class="sidebar-label">Finance minor</div>
-        <div class="skill-pills">
-          <span class="pill">Financial modelling</span>
-          <span class="pill">Risk analysis</span>
-          <span class="pill">Quantitative methods</span>
+          <span class="pill red">Skill</span>
+          <span class="pill red">Skill</span>
+          <span class="pill red">Skill</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
   <section id="experience">
     <div class="section-header reveal">
       <span class="section-num">02</span>
@@ -384,50 +333,34 @@
     </div>
 
     <div class="exp-item reveal">
-      <div class="exp-date">May 2026 —<br/>April 2027</div>
+      <div class="exp-date">Month Year —<br/>Month Year</div>
       <div>
-        <div class="exp-role">QA Specialist Intern — Android</div>
-        <div class="exp-company">SOTI Inc. · Mississauga, ON (Hybrid)</div>
+        <div class="exp-role">Job Title</div>
+        <div class="exp-company">Company Name · Location</div>
         <ul class="exp-desc">
-          <li>Design and develop test plans and test cases for SOTI's web and mobile product suite</li>
-          <li>Implement and maintain test coverage across Android and enterprise applications</li>
-          <li>Work in agile teams on complex, AI-adjacent projects alongside leading tech partners</li>
-          <li>Prioritize testing tasks, track activities, and drive QA process improvements</li>
+          <li>Bullet point one</li>
+          <li>Bullet point two</li>
+          <li>Bullet point three</li>
         </ul>
       </div>
-      <div class="exp-type upcoming">Upcoming · 12 mo.</div>
+      <div class="exp-type upcoming">Type</div>
     </div>
 
     <div class="exp-item reveal" style="transition-delay:0.1s">
-      <div class="exp-date">Sep 2024 —<br/>Jan 2025</div>
+      <div class="exp-date">Month Year —<br/>Month Year</div>
       <div>
-        <div class="exp-role">Quality Assurance Analyst Co-op</div>
-        <div class="exp-company">Unity Health Toronto</div>
+        <div class="exp-role">Job Title</div>
+        <div class="exp-company">Company Name · Location</div>
         <ul class="exp-desc">
-          <li>Designed and executed automated test scripts to validate enterprise healthcare applications</li>
-          <li>Collaborated with cross-functional teams to resolve performance bottlenecks and compliance issues</li>
-          <li>Documented vulnerabilities and drove QA process improvements across product lines</li>
+          <li>Bullet point one</li>
+          <li>Bullet point two</li>
+          <li>Bullet point three</li>
         </ul>
       </div>
-      <div class="exp-type">Co-op</div>
-    </div>
-
-    <div class="exp-item reveal" style="transition-delay:0.2s">
-      <div class="exp-date">Jun 2024 —<br/>Sep 2024</div>
-      <div>
-        <div class="exp-role">GFC Operations Lead</div>
-        <div class="exp-company">Good Food Centre · Toronto Metropolitan Students' Union</div>
-        <ul class="exp-desc">
-          <li>Built Python-based automation tools to streamline operational workflows</li>
-          <li>Designed SQL-driven data tracking systems for inventory and reporting</li>
-          <li>Led stakeholder engagement and coordinated cross-functional technology upgrades</li>
-        </ul>
-      </div>
-      <div class="exp-type">Part-time</div>
+      <div class="exp-type">Type</div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
   <section id="projects">
     <div class="section-header reveal">
       <span class="section-num">03</span>
@@ -437,83 +370,50 @@
     <div class="project-item reveal">
       <div class="project-idx">01</div>
       <div>
-        <div class="project-name">Face Recognition Model Study</div>
-        <div class="project-tagline">Python · MATLAB · Deep Learning · December 2025</div>
+        <div class="project-name">Project Name</div>
+        <div class="project-tagline">Tech · Tech · Tech · Date</div>
         <ul class="project-desc">
-          <li>Implemented and evaluated state-of-the-art CNNs — VGG-Face, ResNet, and EfficientNet — for face recognition</li>
-          <li>Designed a rigorous evaluation framework measuring accuracy, precision, recall, F1, FAR and FRR</li>
-          <li>Conducted ablation studies to systematically analyze architectural trade-offs across models</li>
+          <li>What you built and why it matters</li>
+          <li>Key technical detail or outcome</li>
         </ul>
       </div>
       <div>
-        <a href="https://github.com/AryaVazifeh" target="_blank" class="proj-link">↗ GitHub</a>
+        <a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" class="proj-link">↗ GitHub</a>
       </div>
     </div>
 
     <div class="project-item reveal" style="transition-delay:0.08s">
       <div class="project-idx">02</div>
       <div>
-        <div class="project-name">Cloud-Based Analytics Dashboard</div>
-        <div class="project-tagline">React · Flask · AWS · MongoDB</div>
+        <div class="project-name">Project Name</div>
+        <div class="project-tagline">Tech · Tech · Tech · Date</div>
         <ul class="project-desc">
-          <li>Built a full-stack dashboard for real-time operational metrics with live data feeds</li>
-          <li>Deployed backend services to AWS and integrated CI/CD pipelines via GitHub Actions</li>
+          <li>What you built and why it matters</li>
+          <li>Key technical detail or outcome</li>
         </ul>
       </div>
       <div>
-        <a href="https://github.com/AryaVazifeh" target="_blank" class="proj-link">↗ GitHub</a>
-      </div>
-    </div>
-
-    <div class="project-item reveal" style="transition-delay:0.16s">
-      <div class="project-idx">03</div>
-      <div>
-        <div class="project-name">Bug Database</div>
-        <div class="project-tagline">Python · HTML/CSS · JavaScript · April 2024</div>
-        <ul class="project-desc">
-          <li>Built a secure issue tracking system with dynamic forms and user authentication</li>
-          <li>Designed responsive UI and integrated backend logic for seamless bug reporting and triage</li>
-        </ul>
-      </div>
-      <div>
-        <a href="https://github.com/AryaVazifeh" target="_blank" class="proj-link">↗ GitHub</a>
-      </div>
-    </div>
-
-    <div class="project-item reveal" style="transition-delay:0.24s">
-      <div class="project-idx">04</div>
-      <div>
-        <div class="project-name">This Website</div>
-        <div class="project-tagline">HTML · CSS · JavaScript · AWS S3 + CloudFront · 2026</div>
-        <ul class="project-desc">
-          <li>Designed and hand-coded from scratch — no frameworks, no templates</li>
-          <li>Deployed on AWS S3 + CloudFront with Cloudflare DNS and automatic HTTPS</li>
-        </ul>
-      </div>
-      <div>
-        <a href="https://github.com/AryaVazifeh" target="_blank" class="proj-link">↗ GitHub</a>
+        <a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" class="proj-link">↗ GitHub</a>
       </div>
     </div>
   </section>
 
-  <!-- EDUCATION -->
   <section id="education">
     <div class="reveal">
-      <div class="edu-school">Toronto Metropolitan University</div>
-      <div class="edu-degree">Honours BSc — Computer Science</div>
-      <div class="edu-detail">January 2023 – Expected 2027 &nbsp;·&nbsp; Finance Minor</div>
+      <div class="edu-school">University Name</div>
+      <div class="edu-degree">Degree — Program</div>
+      <div class="edu-detail">Start Year – End Year &nbsp;·&nbsp; Minor or Specialization</div>
       <div class="edu-courses">
         <strong>Relevant coursework:</strong><br/>
-        Computer Architecture · Operating Systems · Computer Security · Software Development
+        Course · Course · Course · Course
       </div>
     </div>
     <div class="edu-right reveal" style="transition-delay:0.15s">
-      <div class="edu-gpa">3.74</div>
+      <div class="edu-gpa">0.00</div>
       <div class="edu-gpa-label">Cumulative GPA</div>
     </div>
   </section>
 
-  <!-- CONTACT -->
   <section id="contact">
     <div class="section-header reveal">
       <span class="section-num">04</span>
@@ -521,22 +421,25 @@
     </div>
     <div class="contact-grid">
       <div class="contact-intro reveal">
-        <p>I'm starting a <strong>12-month co-op at SOTI in May 2026</strong>, and always open to conversations about cloud infrastructure, AI research, security engineering, FinTech, and what comes next.</p>
-        <p>If you're working on something interesting or just want to connect — reach out.</p>
+        <p>A sentence or two about what you're looking for and who you want to hear from.</p>
+        <p>A second sentence inviting people to reach out.</p>
         <div class="contact-links">
-          <a href="https://github.com/AryaVazifeh" target="_blank" class="contact-link-item">
+          <a href="https://github.com/YOUR-USERNAME" target="_blank" class="contact-link-item">
             <span class="link-label">GitHub</span><span class="link-arrow">→</span>
           </a>
-          <a href="https://www.linkedin.com/in/arya-vazifeh-hessari/" target="_blank" class="contact-link-item">
+          <a href="https://linkedin.com/in/YOUR-HANDLE" target="_blank" class="contact-link-item">
             <span class="link-label">LinkedIn</span><span class="link-arrow">→</span>
           </a>
-          <a href="mailto:aryavazifehhessari@gmail.com" class="contact-link-item">
-            <span class="link-label">aryavazifehhessari@gmail.com</span><span class="link-arrow">→</span>
+          <a href="mailto:your@email.com" class="contact-link-item">
+            <span class="link-label">your@email.com</span><span class="link-arrow">→</span>
+          </a>
+          <a href="/resume.pdf" class="contact-link-item">
+            <span class="link-label">Resume PDF</span><span class="link-arrow">→</span>
           </a>
         </div>
       </div>
       <div class="reveal" style="transition-delay:0.15s">
-        <form class="contact-form" action="https://formspree.io/f/mkopwzqp" method="POST">
+        <form class="contact-form" action="https://formspree.io/f/YOUR-FORM-ID" method="POST">
           <div class="form-group">
             <label for="cname">Name</label>
             <input type="text" id="cname" name="name" placeholder="Jane Smith" required />
@@ -549,14 +452,14 @@
             <label for="cmessage">Message</label>
             <textarea id="cmessage" name="message" placeholder="What's on your mind?" required></textarea>
           </div>
-          <button type="submit" class="btn-submit" id="submit-btn">Send message →</button>
+          <button type="submit" class="btn-submit">Send message →</button>
         </form>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>© 2026 Arya Vazifeh Hessari · Toronto, ON</p>
+    <p>© 2026 Your Name · Your City</p>
     <p>Built from scratch · AWS + Cloudflare</p>
   </footer>
 
@@ -590,7 +493,6 @@
         nav.style.borderBottom = 'none';
       }
     });
-
   </script>
 </body>
 </html>
